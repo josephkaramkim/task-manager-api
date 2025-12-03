@@ -1,0 +1,25 @@
+### DATA ENDPOINT FOR GETTING ALL TASKS
+GET http://localhost:5000/api/tasks
+
+### DATA ENDPOINT FOR ADDING TASK
+POST http://localhost:5000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Test task"
+}
+
+### DATA ENDPOINT FOR FINDING TASK
+GET http://localhost:5000/api/tasks/1
+
+
+### DATA ENDPOINT FOR DELETING TASK
+DELETE http://localhost:5000/api/tasks/1
+
+### DATA ENDPOINT FOR UPDATING TASK
+PUT http://localhost:5000/api/tasks/2
+Content-Type: application/json
+
+{
+  "completed": false
+}
