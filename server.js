@@ -18,6 +18,9 @@ const mongoose = require('mongoose');
 //Import router 
 const taskRoutes = require('./routes/taskRoutes');
 
+//Import authRoutes
+const authRoutes = require('./routes/auth');
+
 // Connect to mongoose
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/taskmanager')
 .then(() => console.log('Connected to MongoDB'))
@@ -37,6 +40,8 @@ app.get('/', (req, res) => {
 
 // Mounts the router at the base path
 app.use('/api/tasks', taskRoutes);
+
+app.use('/api/auth', authRoutes);
 
 // PORT the server should listen to 
 app.listen(PORT, () => {

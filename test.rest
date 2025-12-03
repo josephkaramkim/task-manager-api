@@ -4,6 +4,7 @@ GET http://localhost:5000/api/tasks
 ### DATA ENDPOINT FOR ADDING TASK
 POST http://localhost:5000/api/tasks
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTMwMDkxMDM2ODY5YzY4NWEyNDkxMTciLCJpYXQiOjE3NjQ3NTU3MzAsImV4cCI6MTc2NTM2MDUzMH0.QlYe8ZhDGstq0xuneLBd_FWZvlehJiJugfjuJaBcdEU
 
 {
   "title": "Test task",
@@ -23,4 +24,24 @@ Content-Type: application/json
 
 {
   "completed": true
+}
+
+// TESTS FOR AUTH
+
+### DATA ENDPOINT FOR REGISTERING EMAIL
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "test3@test.com",
+  "password": "123456"
+}
+
+### DATA ENDPOINT FOR LOGIN 
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test3@test.com",
+  "password": "123456"
 }
