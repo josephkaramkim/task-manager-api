@@ -6,6 +6,8 @@ const router = express.Router();
 const User = require('../models/User');
 // Import library for encrypting passwords
 const bcrypt = require('bcryptjs');
+// Import JWT for tokens and secret key
+const jwt = require('jsonwebtoken');
 
 // Route for posting registration information
 router.post('/register', async (req, res) => {
@@ -34,7 +36,7 @@ router.post('/register', async (req, res) => {
     // Save new user
     await user.save();
 
-    // Create a "View" object of User without the password
+    // Create a "View" object of User without the password for the frontend
     res.status(201).json({
       message: 'User created successfully',
       user: {
@@ -47,6 +49,48 @@ router.post('/register', async (req, res) => {
   }
 });
 
+// Login route 
 router.post('/login', async (req, res) => {
-  
-})
+  try {
+    // Destructure const password = req.body.password;
+    const { email, password } = req.body;
+    // Check if data is null
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Please provide email and password'})
+    }
+    
+    // Find email in User database from post request object
+    const user = await User.findOne({ email });
+    
+    // Verify that user exists and is in database
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid credentials'});
+    }
+    
+    // Compares req password with User database hashedpassword since user matches now
+    const isMatch = await bcrypt.compare(password, user.password);
+    
+    // If the password doesn't match hashed password, send error    
+    if (!isMatch) {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+
+    // Create token using JWT
+    const token = jwt.sign(
+      { userId: user._id },
+      process.env.JWT_SECRET,
+      {expiresIn: process.env.JWT_EXPIRE}
+    );
+    // Creating a response object of User login data for the frontend
+    res.status(200).json({
+      message: 'Login successful',
+      token,
+      user: {
+        id: user._id,
+        email: user.email
+      }
+    });
+  } catch (error) {
+      res.status(500).json({ error: error.message });
+  }
+});
