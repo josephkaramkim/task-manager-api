@@ -40,30 +40,36 @@ router.get('/:id', async (req, res) => {
 });
 
 // Delete a specific task
-router.delete('/:id', (req, res) => {
-  const taskIndex = tasks.findIndex((index) => {
-    return index.id === Number(req.params.id);
-  })
-  tasks.splice(taskIndex, 1);
-  res.status(204).send();
+router.delete('/:id', async (req, res) => {
+  try {
+    const deletedTask = await Task.findByIdAndDelete(req.params.id);
+    if (deletedTask) {
+      res.status(204).send();
+    } else {
+      res.status(404).json({ error: 'Task not found' });
+    }
+  } catch (error) {
+    res.status(500).send({ error: error.message })
+  }
 });
 
 // Update a specific task
-router.put('/:id', (req, res) => {
-  const taskIndex = tasks.findIndex(t => t.id === Number(req.params.id));
-
-  if (taskIndex === -1) {
-    res.status(404).json({ error: 'Task not found' });
+router.put('/:id', async (req, res) => {
+  try {
+    const updatedTask = await Task.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true }
+    )
+    if (updatedTask) {
+      res.status(200).json(updatedTask);
+    } else {
+      res.status(404).json({ error: 'Task not found'});
+    }
+  } catch (error) {
+    res.status(500).send({ error: error.message });
   }
-  
-  tasks[taskIndex] = {
-    ...tasks[taskIndex], 
-    ...req.body
-  }
-  res.json(tasks[taskIndex]);
-});
-
-
+}) 
 // // Create '/api/tasks' to get all tasks
 // router.get('/',  async (req, res) => {
 //   try {

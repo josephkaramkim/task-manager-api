@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 // Import express (Common JS)
 const express = require('express');
 
@@ -17,7 +19,7 @@ const mongoose = require('mongoose');
 const taskRoutes = require('./routes/taskRoutes');
 
 // Connect to mongoose
-mongoose.connect('mongodb://localhost:27017/taskmanager')
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/taskmanager')
 .then(() => console.log('Connected to MongoDB'))
 .catch(err => console.log('Failed to connect to MongoDB', err));
 
