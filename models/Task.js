@@ -7,7 +7,7 @@ const taskSchema = new mongoose.Schema({
     type: String,
     required: true
   },
-  desciprtion: {
+  description: {
     type: String
   },
   completed : {
