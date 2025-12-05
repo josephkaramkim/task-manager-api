@@ -1,10 +1,12 @@
 ### DATA ENDPOINT FOR GETTING ALL TASKS
 GET http://localhost:5000/api/tasks
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTMwMDNmZTM2ODY5YzY4NWEyNDkxMGYiLCJpYXQiOjE3NjQ4MzE1ODcsImV4cCI6MTc2NTQzNjM4N30.MVAJndgwX1zOmlbnRx97nbXiQtIMhDzT38_NVRQgbK0
 
 ### DATA ENDPOINT FOR ADDING TASK
 POST http://localhost:5000/api/tasks
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTMwMDkxMDM2ODY5YzY4NWEyNDkxMTciLCJpYXQiOjE3NjQ3NTU3MzAsImV4cCI6MTc2NTM2MDUzMH0.QlYe8ZhDGstq0xuneLBd_FWZvlehJiJugfjuJaBcdEU
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2OTMwMDNmZTM2ODY5YzY4NWEyNDkxMGYiLCJpYXQiOjE3NjQ4MzE1ODcsImV4cCI6MTc2NTQzNjM4N30.MVAJndgwX1zOmlbnRx97nbXiQtIMhDzT38_NVRQgbK0
 
 {
   "title": "Test task",
@@ -42,6 +44,6 @@ POST http://localhost:5000/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "test3@test.com",
+  "email": "test1@test.com",
   "password": "123456"
 }
